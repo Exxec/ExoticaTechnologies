@@ -24,19 +24,23 @@ import org.magiclib.subsystems.MagicSubsystem
 import org.magiclib.subsystems.MagicSubsystemsManager
 import java.awt.Color
 import kotlin.math.abs
+import kotlin.math.pow
+import kotlin.math.roundToInt
 
 /**
  * Turns enemy missiles in a cone in front of the ship against their former owners (issue #41).
  *
  * Which of the [HaywireCone]s is used comes from the optional "cone" setting in exotics.json, so the wide and the narrow
  * variant only need their own entry there (plus their texts and icon). The item each one costs is the optional "item"
- * setting. Give them all the same "tag": MagicLib keeps one subsystem of a class per ship, so two variants can't be used
+ * setting, and how many missiles one activation can turn the optional "maxMissiles". Give them all the same "tag": MagicLib keeps one subsystem of a class per ship, so two variants can't be used
  * together.
  */
 class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key, settings) {
     private val cone: HaywireCone = HaywireCone.valueOf(settings.optString("cone", HaywireCone.NORMAL.name))
 
     private val item: String = settings.optString("item", ITEM)
+
+    private val maxMissiles: Int = settings.optInt("maxMissiles", MAX_MISSILES)
 
     override var color: Color = Color(120, 230, 255)
 
@@ -64,6 +68,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
                     .formatFloat("arc", cone.arcAngle)
                     .formatFloat("range", cone.range)
                     .formatFloat("chance", getHaywireChance(member, mods, exoticData) * 100f)
+                    .format("max_missiles", getMaxMissiles(member, mods, exoticData))
                     .formatFloat("duration", ACTIVE_DURATION)
                     .formatFloat("cooldown_time", getCooldown(member, mods, exoticData))
                     .addToTooltip(tooltip, title)
@@ -82,6 +87,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
         val subsystem = HaywireSubsystem(
                 ship = ship,
                 chance = getHaywireChance(member, mods, exoticData),
+                maxMissiles = getMaxMissiles(member, mods, exoticData),
                 cooldown = getCooldown(member, mods, exoticData)
         )
         // This exotic is shared by all ships, so render() gets the ship's own subsystem back from the ship
@@ -96,12 +102,25 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
     }
 
     /**
-     * The chance for each missile to be turned, scaled with the positive multiplier.
+     * The chance for each missile to be turned: as if it was rolled as many times as the positive multiplier says.
+     * Simply multiplying would already turn every missile at 2x, and anything above that would add nothing.
+     *
+     * 1x is 50%, 2x (Corrupted) is 75%, 2.5x (the best Pure) is 82% and 4x would be 94%.
      *
      * @return the chance from 0 to 1
      */
     private fun getHaywireChance(member: FleetMemberAPI, mods: ShipModifications, exoticData: ExoticData): Float {
-        return (HAYWIRE_CHANCE * getPositiveMult(member, mods, exoticData)).coerceIn(0f, 1f)
+        return 1f - (1f - HAYWIRE_CHANCE).pow(getPositiveMult(member, mods, exoticData))
+    }
+
+    /**
+     * How many missiles one activation can turn, scaled with the positive multiplier. This is what beats the system: a big
+     * enough salvo overwhelms it, but it still turns its share.
+     *
+     * @return the number of missiles
+     */
+    private fun getMaxMissiles(member: FleetMemberAPI, mods: ShipModifications, exoticData: ExoticData): Int {
+        return (maxMissiles * getPositiveMult(member, mods, exoticData)).roundToInt()
     }
 
     /**
@@ -127,11 +146,13 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
      * The activated part, one per ship.
      *
      * @param chance the chance for each missile to be turned, from 0 to 1
+     * @param maxMissiles how many missiles one activation can turn
      * @param cooldown the cooldown in seconds
      */
     inner class HaywireSubsystem(
             ship: ShipAPI,
             private val chance: Float,
+            private val maxMissiles: Int,
             private val cooldown: Float
     ) : MagicSubsystem(ship) {
         private val aiInterval = IntervalUtil(0.25f, 0.35f)
@@ -139,6 +160,8 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
 
         // Each missile gets one roll per activation. Rolling every frame would turn all of them no matter the chance
         private val alreadyRolled: MutableSet<MissileAPI> = mutableSetOf()
+
+        private var turned = 0
 
         override fun getBaseActiveDuration() = ACTIVE_DURATION
 
@@ -154,6 +177,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
         override fun onActivate() {
             super.onActivate()
             alreadyRolled.clear()
+            turned = 0
             renderer = createRenderer()
         }
 
@@ -162,8 +186,10 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
 
             renderer.advance(amount)
             for (missile in getMissilesInCone()) {
+                if (turned >= maxMissiles) return
                 if (alreadyRolled.add(missile) && Math.random() < chance) {
                     turnMissile(missile)
+                    turned++
                 }
             }
         }
@@ -192,7 +218,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
          * Finds the missiles this system can turn. Flares are left out since they'd be a waste of an activation, and
          * mines because they don't fly at anyone.
          *
-         * @return the enemy missiles in the cone
+         * @return the enemy missiles in the cone, the nearest first, since those are the ones about to hit
          */
         private fun getMissilesInCone(): List<MissileAPI> {
             // AIUtils measures from the ship's collision radius already, so this is not the drawn cone's outer radius
@@ -202,6 +228,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
                         val angleToMissile = VectorUtils.getAngle(ship.location, missile.location)
                         abs(MathUtils.getShortestRotation(ship.facing, angleToMissile)) <= cone.arcAngle / 2f
                     }
+                    .sortedBy { missile -> MathUtils.getDistanceSquared(ship.location, missile.location) }
         }
 
         /**
@@ -254,6 +281,7 @@ class MissileHaywireSystem(key: String, settings: JSONObject) : RenderExotic(key
         private const val SUBSYSTEM_KEY = "et_missilehaywiresystem"
 
         private const val HAYWIRE_CHANCE = 0.5f
+        private const val MAX_MISSILES = 10
         private const val ACTIVE_DURATION = 3f
         private const val COOLDOWN_DURATION = 20f
 

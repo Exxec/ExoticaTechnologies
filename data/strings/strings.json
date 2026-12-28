@@ -624,7 +624,7 @@
 	"MissileHaywireSystem": {
 		"description": "A cone of scrambled targeting data washes over incoming missiles. Those that believe it forget who launched them, and go looking for someone new to blame.",
 		"tooltip": "Projects a cone that turns enemy missiles against the ships that fired them.",
-		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to change sides and turn on the ship that launched it. Unguided ones are thrown back at it, but can miss. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=."
+		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to change sides and turn on the ship that launched it, for at most *${max_missiles} missiles* per activation, the nearest first. Unguided ones are thrown back at it, but can miss. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=."
 	}
 
 }

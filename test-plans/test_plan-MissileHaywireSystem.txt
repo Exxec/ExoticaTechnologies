@@ -9,7 +9,15 @@ addspecial et_haywirecore
 - start simulation against something with many missiles (e.g. a missile Gryphon or a Vigilance)
 - see it listed in the subsystem HUD, activate it with its hotkey while missiles are in front of the ship
 - see the cone: it follows the ship while turning, its pulses move outwards, and it is gone after 3 seconds
-- see roughly half of the missiles in the cone turn around and fly at the ship which fired them
+- see roughly half of the missiles in the cone turn around and fly at the ship which fired them, but never more than 10
+- the same against a much bigger salvo (e.g. several Squalls or Locusts at once): still at most 10 turn, the rest fly on
+- the same with the other exotic types; compare with the tooltip:
+    type                  positive  negative  chance  at most  cooldown
+    Normal                1x        1x        50%     10       20s
+    Corrupted             2x        1.75x     75%     20       35s
+    Guerilla, small fleet 2x        0.5x      75%     20       10s
+    Pure, on its own      2.5x      1x        82%     25       20s
+    a planned CheatQuad   4x        0x        94%     40       0s
 - pause while the cone is up: it stays visible and its pulses stand still
 
 - the same against unguided ones (Reapers, Annihilators): they turn around at once and fly straight at where the ship was
