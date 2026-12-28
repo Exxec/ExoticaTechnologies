@@ -30,7 +30,8 @@ abstract class RenderExotic(key: String, settings: JSONObject) : Exotic(key, set
      * also while the game is paused, with OpenGL already in world coordinates.
      *
      * Advance animations elsewhere (e.g. in a subsystem's advance() or [advanceInCombatUnpaused]) so they stop on pause.
-     * OpenGL attributes changed in here are restored by the [RenderExoticDispatcher] afterwards.
+     * OpenGL attributes changed in here (colors, blending, line widths...) are restored by the [RenderExoticDispatcher]
+     * afterwards. Matrices, shaders, buffers and client state are not: put those back yourself.
      *
      * @param ship the ship to draw for
      * @param alphaMult the viewport's alpha, to multiply the drawn alpha with. Goes to 0 as the combat view fades out

@@ -1,0 +1,41 @@
+TEST PLAN/SCRIPT
+
+0)
+et_addexotic MissileHaywireSystem
+addspecial et_haywirecore
+
+1) BASIC, SIMULATION
+- install it from the Refit screen on a single-module ship
+- start simulation against something with many missiles (e.g. a missile Gryphon or a Vigilance)
+- see it listed in the subsystem HUD, activate it with its hotkey while missiles are in front of the ship
+- see the cone: it follows the ship while turning, its pulses move outwards, and it is gone after 3 seconds
+- see roughly half of the missiles in the cone turn around and fly at the ship which fired them
+- pause while the cone is up: it stays visible and its pulses stand still
+
+- the same against unguided ones (Reapers, Annihilators): they turn around at once and fly straight at where the ship was
+- with one of your own ships right behind you: none of the turned missiles hits it
+
+2) BASIC, ACTUAL COMBAT
+- same as 1), but in a real fight
+- put it on a second ship under AI control: it only activates when 3 or more missiles are in its cone
+- lose a ship while its cone is up: the cone is gone with it, the other ship's cone still draws
+
+3) SAVE AND LOAD
+- save with it installed, quit to desktop, load, start a fight straight away without opening the Refit screen
+- see it still work and still draw
+
+4) COLONY SCREEN
+- with et_haywirecore in cargo: installing consumes one, and it's refused while there is none
+- take it off again with every method on offer, start a fight, see no cone and no HUD entry
+
+5) MULTI-MODULE SHIP
+- it can be installed on the main module only
+- activate it: one cone, coming from the main module
+
+6) SHARING THE SCREEN WITH OTHER EXOTICS
+- install it together with ShipFishingHookSystem
+- use both at once: neither one's colors, line widths or transparency change
+- zoom all the way out and in: the lines stay visible
+
+7) RETREAT
+- retreat a ship while its cone is up: the cone is gone once the ship left

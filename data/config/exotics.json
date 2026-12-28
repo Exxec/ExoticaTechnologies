@@ -202,5 +202,10 @@
   "ShipFishingHookSystem": {
     "name": "Ship Fishing Hook System",
     "exoticClass": "exoticatechnologies.modifications.exotics.impl.ShipFishingHookSystem"
+  },
+  "MissileHaywireSystem": {
+    "name": "Missile Haywire System",
+    "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "cone": "NORMAL"
   }
 }
