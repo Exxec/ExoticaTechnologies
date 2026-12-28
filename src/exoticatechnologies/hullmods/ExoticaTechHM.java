@@ -788,6 +788,9 @@ public class ExoticaTechHM extends BaseHullMod {
 
         String id = ship.getFleetMemberId();
         CampaignFleetAPI playerFleet = Global.getSector().getPlayerFleet();
+        // There is no player fleet in missions. Everything that marks a module was already checked above
+        if (playerFleet == null) return false;
+
         BattleAPI battle = playerFleet.getBattle();
         if (battle != null) {
             List<CampaignFleetAPI> battleFleets = battle.getBothSides();
