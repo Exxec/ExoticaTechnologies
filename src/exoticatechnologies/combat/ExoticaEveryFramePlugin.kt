@@ -4,6 +4,7 @@ import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin
 import com.fs.starfarer.api.combat.CombatEngineAPI
 import com.fs.starfarer.api.combat.ShipAPI
+import com.fs.starfarer.api.combat.ViewportAPI
 import com.fs.starfarer.api.fleet.FleetMemberAPI
 import com.fs.starfarer.api.input.InputEventAPI
 import com.fs.starfarer.api.mission.FleetSide
@@ -26,6 +27,7 @@ class ExoticaEveryFramePlugin :
 
     override fun init(engine: CombatEngineAPI) {
         ParticleController.INSTANCE.PARTICLES.clear()
+        RenderExoticDispatcher.clear()
         engine.addLayeredRenderingPlugin(ParticleController.INSTANCE)
     }
 
@@ -69,6 +71,13 @@ class ExoticaEveryFramePlugin :
 
         // Update our list of ships
         listOfShips = ships.filterNotNull().toMutableList()
+    }
+
+    /**
+     * Draws the visuals of every render exotic in combat, see [RenderExoticDispatcher]
+     */
+    override fun renderInWorldCoords(viewport: ViewportAPI) {
+        RenderExoticDispatcher.dispatchToAll(viewport.alphaMult)
     }
 
     private fun handleRemovedShip(ship: ShipAPI) {
