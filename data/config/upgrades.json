@@ -650,5 +650,77 @@
     "spawnChance": 2.0,
     "salvageChance": 0.33,
     "valueMult": 2.0
+  },
+  "ExternalVents": {
+    "name": "External Vents",
+    "color": [ 255, 120, 60 ],
+    "bandwidthPerLevel": 15,
+    "hints": [ "flux" ],
+    "stats": [
+      { "id": "fluxDissipation", "scalingEffect": 100 },
+      { "id": "fluxDissipation", "scalingEffect": 1000, "startingLevel": 10, "flat": true },
+      { "id": "ventSpeed", "scalingEffect": -100 },
+      { "id": "sensorProfile", "scalingEffect": 100 },
+      { "id": "minCrew", "scalingEffect": 50 },
+      { "id": "minCrew", "scalingEffect": 100, "flat": true }
+    ],
+    "resourceRatios": {
+      "volatiles": 2.0,
+      "rare_metals": 3.0,
+      "metals": 4.0,
+      "heavy_machinery": 2.0
+    }
+  },
+  "SensitiveSensors": {
+    "name": "Sensitive Sensors",
+    "color": [ 170, 220, 255 ],
+    "bandwidthPerLevel": 5,
+    "upgradeClass": "exoticatechnologies.modifications.upgrades.impl.MainModuleUpgrade",
+    "hints": [ "logistics" ],
+    "stats": [
+      { "id": "sensorStrength", "scalingEffect": 100 },
+      { "id": "sensorStrength", "scalingEffect": 100, "flat": true },
+      { "id": "sensorProfile", "scalingEffect": 200 },
+      { "id": "suppliesPerMonth", "scalingEffect": 50 }
+    ],
+    "resourceRatios": {
+      "rare_metals": 4.0,
+      "metals": 2.0,
+      "heavy_machinery": 4.0
+    }
+  },
+  "SpecializedECM": {
+    "name": "Specialized ECM Package",
+    "upgradeClass": "exoticatechnologies.modifications.upgrades.impl.MainModuleUpgrade",
+    "color": [ 200, 110, 255 ],
+    "bandwidthPerLevel": 10,
+    "tag": "electronicwarfare",
+    "hints": [ "weapons" ],
+    "stats": [
+      { "id": "ecmRating", "scalingEffect": 5, "flat": true },
+      { "id": "sensorProfile", "scalingEffect": 100 },
+      { "id": "sensorStrength", "scalingEffect": -50 }
+    ],
+    "resourceRatios": {
+      "rare_metals": 3.0,
+      "volatiles": 1.0,
+      "heavy_machinery": 3.0
+    }
+  },
+  "SpecializedECCM": {
+    "name": "Specialized ECCM Package",
+    "color": [ 110, 255, 200 ],
+    "bandwidthPerLevel": 10,
+    "tag": "electronicwarfare",
+    "hints": [ "weapons" ],
+    "stats": [
+      { "id": "eccmChance", "scalingEffect": 100 },
+      { "id": "ecmPenalty", "scalingEffect": -100 }
+    ],
+    "resourceRatios": {
+      "rare_metals": 3.0,
+      "volatiles": 1.0,
+      "heavy_machinery": 3.0
+    }
   }
 }

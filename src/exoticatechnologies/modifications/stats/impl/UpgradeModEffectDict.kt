@@ -17,6 +17,8 @@ import exoticatechnologies.modifications.stats.impl.health.*
 import exoticatechnologies.modifications.stats.impl.logistics.*
 import exoticatechnologies.modifications.stats.impl.shield.*
 import exoticatechnologies.modifications.stats.impl.shipmisc.EccmChanceEffect
+import exoticatechnologies.modifications.stats.impl.shipmisc.EcmPenaltyEffect
+import exoticatechnologies.modifications.stats.impl.shipmisc.EcmRatingEffect
 import exoticatechnologies.modifications.stats.impl.weapons.*
 import org.apache.log4j.Logger
 import org.json.JSONArray
@@ -101,7 +103,9 @@ abstract class UpgradeModEffectDict {
                         DamageToMissilesEffect(),
                         DamageToFightersEffect(),
                         //ship misc
-                        EccmChanceEffect()
+                        EccmChanceEffect(),
+                        EcmPenaltyEffect(),
+                        EcmRatingEffect()
                     )
                         .forEach {
                             mutableDict!![it.key] = it

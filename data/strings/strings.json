@@ -353,6 +353,18 @@
 	"AuxiliarySensors": {
 		"description": "Increases sensor strength, but also increases sensor profile and minimum required crew to service the arrays."
 	},
+	"ExternalVents": {
+		"description": "Moves the ship's heat exchangers to the outside of the hull. Flux dissipates much faster and the ship glows on every sensor screen, but the plumbing needs more hands and leaves less and less to vent actively."
+	},
+	"SensitiveSensors": {
+		"description": "Covers the hull in receivers. Increases sensor strength greatly, but the ship is much easier to detect and costs more to maintain. Can only be installed on the main part of a ship."
+	},
+	"SpecializedECM": {
+		"description": "Turns the ship into a jammer that adds to the fleet's ECM rating, at the cost of its own sensors. Each point is one percent, and only whole points of the fleet's total count. Can only be installed on the main part of a ship, and can't be combined with the Specialized ECCM Package."
+	},
+	"SpecializedECCM": {
+		"description": "The ship's missiles learn to ignore jamming and flares, and its weapons lose less range to enemy ECM. Can't be combined with the Specialized ECM Package."
+	},
 	"InterferenceShielding": {
 		"description": "Decreases sensor profile significantly, but increases supply consumption."
 	},
@@ -479,7 +491,10 @@
 		"crewSalary": "Crew salary increased to =${salaryIncrease} credits= for the required crew of this ship. The effective increased cost per month is =${finalValue} credits=.",
 		"crewSalaryShop": "Salary increased to =${salaryIncrease} credits= (=${perLevel}=/lvl) for the required crew of this ship. The effective increased cost per month is =${finalValue} credits=.",
 		"crewSalaryShopIronShell": "Salary increased to =${salaryIncrease} credits= (=${perLevel}=/lvl) for the required crew of this ship. The effective increased cost per month is =${finalValue} credits=. This is refundable under Hegemony tax regulation.",
-		"fluxDissipation": "Flux Dissipation"
+		"fluxDissipation": "Flux Dissipation",
+		"eccmChance": "Missile chance to ignore ECM and flares",
+		"ecmPenalty": "Weapon range lost to enemy ECM",
+		"ecmRating": "ECM rating"
 	},
 	"Conditions": {
 		"CannotApplyTitle": "CANNOT INSTALL",

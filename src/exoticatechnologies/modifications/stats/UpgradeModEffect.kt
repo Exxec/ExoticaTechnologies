@@ -148,7 +148,7 @@ abstract class UpgradeModEffect : ModEffect<Upgrade>() {
             }
             return addMultMalusToTooltip(tooltip, stats, member, mods, mod)
         } else if (flat) {
-            if (scalingEffect > 0 || negativeIsBuff) {
+            if ((negativeIsBuff && scalingEffect < 0) || (!negativeIsBuff && scalingEffect > 0)) {
                 return addFlatBenefitToTooltip(tooltip, stats, member, mods, mod)
             }
             return addFlatMalusToTooltip(tooltip, stats, member, mods, mod)
@@ -262,7 +262,7 @@ abstract class UpgradeModEffect : ModEffect<Upgrade>() {
                 return addMultDrawbackToShop(tooltip, member, mods, mod)
             }
         } else if (flat) {
-            if (scalingEffect > 0 || negativeIsBuff) {
+            if ((negativeIsBuff && scalingEffect < 0) || (!negativeIsBuff && scalingEffect > 0)) {
                 return addFlatBenefitToShop(tooltip, member, mods, mod)
             } else {
                 return addFlatMalusToShop(tooltip, member, mods, mod)

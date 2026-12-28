@@ -105,7 +105,11 @@
 			"TechSupremacy": "graphics/icons/upgrades/techsupremacy.png",
 			"KnightsShield": "graphics/icons/upgrades/knightsshield.png",
 			"INVALID": "graphics/icons/upgrades/INVALID.png",
-			"ExternalThrusters": "graphics/icons/upgrades/externalthrusters.png"
+			"ExternalThrusters": "graphics/icons/upgrades/externalthrusters.png",
+			"ExternalVents": "graphics/icons/upgrades/externalvents.png",
+			"SensitiveSensors": "graphics/icons/upgrades/sensitivesensors.png",
+			"SpecializedECM": "graphics/icons/upgrades/specializedecm.png",
+			"SpecializedECCM": "graphics/icons/upgrades/specializedeccm.png"
 		},
 		"overlays": {
 			"Corrupted": "graphics/icons/overlays/corrupted.png",

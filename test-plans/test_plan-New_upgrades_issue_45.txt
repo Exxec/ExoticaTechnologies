@@ -1,0 +1,33 @@
+TEST PLAN/SCRIPT
+
+0)
+et_addupgrade ExternalVents 10
+et_addupgrade SensitiveSensors 10
+et_addupgrade SpecializedECM 10
+
+1) BASIC, REFIT SCREEN
+- on a ship without other upgrades, note flux dissipation, sensor strength, sensor profile, minimum crew and supplies per month
+- install each upgrade at level 1, then raise it to 10
+- see each number change by what the shop's text says, also at level 10
+- see drawbacks (higher sensor profile, more crew, slower venting) shown in the drawback color and not as a bonus
+
+2) EXTERNAL VENTS, ACTUAL COMBAT
+- at levels 1 to 9 active venting gets slower with each level
+- at level 10 the ship can't vent actively at all, and flux still dissipates by itself
+
+3) SPECIALIZED ECM AND ECCM
+- with the ECM package installed, the ECCM package is refused, and the other way around
+- the installed one can still be raised a level
+- on a multi-module ship: the ECM package can be installed on the main module only
+- deploy a ship with ECM level 10: see the fleet's ECM rating 5% higher than without it
+- fight a fleet with a higher ECM rating, with one ship on ECCM level 10 and an identical one without: only the second one loses weapon range
+
+4) SENSITIVE SENSORS, CAMPAIGN MAP
+- see the fleet's sensor strength and sensor profile both go up
+- on a multi-module ship it can be installed on the main module only
+
+5) SAVE AND LOAD
+- save, quit to desktop, load: all levels and numbers are the same
+
+6) REMOVING
+- take each one off again and see every number go back to the noted one
