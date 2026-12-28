@@ -40,7 +40,8 @@ class ExoticaEveryFramePlugin :
         // Then, go through each currently-present ship and call their advanceInCombatAlways() method
 
         // check to see which ships are new and which are no longer there
-        if (ships.size != listOfShips.size) {
+        // (comparing only the sizes would miss a ship arriving in the same frame as another one leaves)
+        if (ships != listOfShips) {
             // Some ships were removed from the fight if they were present in previous state but not in current state
             val removedShips = listOfShips.filterNotNull().filter { it !in ships }
             for (ship in removedShips) {

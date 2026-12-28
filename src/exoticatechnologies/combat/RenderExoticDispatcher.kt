@@ -60,7 +60,7 @@ object RenderExoticDispatcher {
         val engine = Global.getCombatEngine() ?: return
 
         for ((exotic, ship) in registrations.toList()) {
-            // The plugin notices removed ships only when the number of ships changes, so a ship can linger for a while
+            // A destroyed ship stays in the engine's list as a hulk, and only leaves it (and us) once that breaks up
             if (!ship.isAlive || !engine.isEntityInPlay(ship)) continue
 
             // One exotic's leftover color, line width or blending must not leak into the next one, nor into the game
