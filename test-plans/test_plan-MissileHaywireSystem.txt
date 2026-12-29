@@ -47,3 +47,21 @@ addspecial et_haywirecore
 
 7) RETREAT
 - retreat a ship while its cone is up: the cone is gone once the ship left
+
+8) THE MARKS (all of them use et_haywirecore; et_addexotic with the name in brackets)
+- with one of them installed, every other mark is refused on the same ship
+- each one's tooltip has numbers everywhere and matches what it does:
+    I Scrambler (MissileHaywireScrambler)
+    - caught missiles wander off and don't come back at the ship which fired them
+    IV Lance (MissileHaywireLance)
+    - caught missiles fly back visibly faster than they came
+    - each use adds 5% of the flux capacity as hard flux; it can't be used when that would overload the ship
+    VI Sleeper (MissileHaywireSleeper)
+    - caught missiles stop, hang still for 4 seconds, then go for the nearest enemy
+    - fly an enemy into them while they hang still: they hit it
+    - lose the ship while they hang still: they still wake up
+    VIII Detonator (MissileHaywireDetonator)
+    - caught missiles explode where they are; use it with an enemy and with a friend next to them: both take damage
+    - under AI control it isn't used on missiles which are already close to the ship
+- fight against a missile-heavy fleet with each of them, then with the plain Missile Haywire System: is any of them
+  clearly the best, or never worth its slot?

@@ -206,6 +206,35 @@
   "MissileHaywireSystem": {
     "name": "Missile Haywire System",
     "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "tag": "missileHaywire",
     "cone": "NORMAL"
+  },
+  "MissileHaywireScrambler": {
+    "name": "Missile Haywire I: Scrambler",
+    "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "tag": "missileHaywire",
+    "effect": "SCRAMBLE", "arcAngle": 120, "range": 800, "chance": 0.7,
+    "activeDuration": 3, "cooldown": 15
+  },
+  "MissileHaywireLance": {
+    "name": "Missile Haywire IV: Lance",
+    "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "tag": "missileHaywire",
+    "effect": "TURN", "speedMult": 1.5, "damageMult": 1.25, "cone": "NARROW", "chance": 0.75,
+    "activeDuration": 2, "cooldown": 30, "hardFluxCost": 0.05
+  },
+  "MissileHaywireSleeper": {
+    "name": "Missile Haywire VI: Sleeper",
+    "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "tag": "missileHaywire",
+    "effect": "MINEFIELD", "sleepDuration": 4, "arcAngle": 90, "range": 900, "chance": 0.6,
+    "activeDuration": 2, "cooldown": 25
+  },
+  "MissileHaywireDetonator": {
+    "name": "Missile Haywire VIII: Detonator",
+    "exoticClass": "exoticatechnologies.modifications.exotics.impl.MissileHaywireSystem",
+    "tag": "missileHaywire",
+    "effect": "DETONATE", "blastDamageMult": 0.5, "arcAngle": 45, "range": 1400, "chance": 0.6,
+    "activeDuration": 1, "cooldown": 20
   }
 }

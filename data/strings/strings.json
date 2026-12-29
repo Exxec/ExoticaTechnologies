@@ -625,6 +625,26 @@
 		"description": "A cone of scrambled targeting data washes over incoming missiles. Those that believe it forget who launched them, and go looking for someone new to blame.",
 		"tooltip": "Projects a cone that turns enemy missiles against the ships that fired them.",
 		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to change sides and turn on the ship that launched it, for at most *${max_missiles} missiles* per activation, the nearest first. Unguided ones are thrown back at it, but can miss. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=."
+	},
+	"MissileHaywireScrambler": {
+		"description": "The gentlest of the family. It tells a missile nothing but the truth, a thousand times a second, from every direction at once.",
+		"tooltip": "Projects a wide cone that makes enemy missiles lose their targets.",
+		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to lose its target and wander off, for at most *${max_missiles} missiles* per activation, the nearest first. =They do not change sides, and can still hit whoever gets in their way=. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=. =Only one mark of Missile Haywire fits on a ship=."
+	},
+	"MissileHaywireLance": {
+		"description": "All of the signal squeezed into one thin beam. A missile caught by it is not only convinced, it is in a hurry.",
+		"tooltip": "Projects a long, narrow cone that sends enemy missiles back faster and stronger.",
+		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to change sides and turn on the ship that launched it, flying *50%% faster* and doing *25%% more damage*, for at most *${max_missiles} missiles* per activation, the nearest first. Unguided ones are thrown back at it, but can miss. Each activation adds =${flux_cost}%% of the flux capacity as hard flux=. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=. =Only one mark of Missile Haywire fits on a ship=."
+	},
+	"MissileHaywireSleeper": {
+		"description": "It asks every missile to wait for further orders. The orders come four seconds later, and are always the same.",
+		"tooltip": "Projects a cone that turns enemy missiles into a minefield, and then sends them at the nearest enemy.",
+		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to change sides and *hang still for 4 seconds*, hitting any enemy that touches it, and then go for the *nearest enemy*, for at most *${max_missiles} missiles* per activation, the nearest first. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=. =Only one mark of Missile Haywire fits on a ship=."
+	},
+	"MissileHaywireDetonator": {
+		"description": "One message, understood by every warhead ever built: you have arrived.",
+		"tooltip": "Projects a cone that blows enemy missiles up in flight. Mind the distance.",
+		"longDescription": "When activated, projects a *${arc}-degree* cone in front of the ship for *${duration} seconds*, reaching *${range} units*. Each enemy missile inside has a *${chance}%% chance* to *explode on the spot*, for at most *${max_missiles} missiles* per activation, the nearest first. The blast does *half of the missile's damage* to everything near it, =this ship and its friends included=. Does not affect =flares and mines=. The system takes *${cooldown_time} seconds* to recharge. =Works only on module(s) where it's installed=. =Installable only on the main module=. =Only one mark of Missile Haywire fits on a ship=."
 	}
 
 }
